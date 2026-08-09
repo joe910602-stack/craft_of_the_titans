@@ -4,6 +4,7 @@ __pycache__/
 
 # Editors and operating systems
 .agents/
+.worktrees/
 .vscode/
 .idea/
 .DS_Store
