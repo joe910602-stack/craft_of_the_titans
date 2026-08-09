@@ -47,6 +47,9 @@
 | Uncommon Rune | 罕見符文 | 泰坦符文任務的罕見階級 |
 | Laser Drill Precharger / Prechargers | 雷射鑽機預充能器 | 僅用於實際雷射鑽機預充能器任務 |
 | Flim Flam Flozzel | 花言巧語的騙子 | `Flozzel` 不再保留英文 |
+| Heart Canister / Heart Cannister | 心之容器 | Scaling Health 物品；任務原文多處將 `Canister` 拼成 `Cannister` |
+| Fire Protection | 火焰保護 | Minecraft 附魔；本段法師長袍實際為火焰保護 I |
+| Dragon Flight | 龍族軍團 | 故事中的泰坦組織，不按字面譯為「龍之飛行」 |
 
 ## 刻意保留英文
 
