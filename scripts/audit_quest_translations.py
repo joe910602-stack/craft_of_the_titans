@@ -3,9 +3,17 @@ from __future__ import annotations
 import json
 import re
 import sys
-from collections import defaultdict
 from collections import Counter
 from pathlib import Path
+
+from localization_review import audits as shared_audits
+from localization_review.audits import (
+    ASCII_WORD,
+    CJK,
+    FORMAT_CODE,
+    URL,
+    analyze_translation,
+)
 
 
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -23,26 +31,6 @@ BOOK_PAIRS = (
         TRANSLATION_ROOT / "betterquesting" / "resources" / "craftofthetitans" / "DefaultQuests.json",
     ),
 )
-FORMAT_CODE = re.compile(r"§[0-9A-FK-ORa-fk-or]")
-URL = re.compile(
-    r"(?:https?://|www\.)[^\s，。；）]+|"
-    r"(?:[A-Za-z0-9-]+\.)+(?:com|net|org|io|wiki)(?:/[^\s，。；）]*)?",
-    re.IGNORECASE,
-)
-ASCII_WORD = re.compile(r"[A-Za-z][A-Za-z0-9'’+./_-]*")
-CJK = re.compile(r"[\u3400-\u9fff]")
-BILINGUAL_GLOSS = re.compile(
-    r"[A-Za-z][A-Za-z0-9'’+./_-]*(?: +[A-Za-z0-9][A-Za-z0-9'’+./_-]*)*"
-    r"[（(][^）)\n]*[\u3400-\u9fff][^）)\n]*[）)]"
-)
-NON_GLOSS_IDENTIFIERS = {"IC2", "EU", "RF", "GP", "LP", "XP", "GUI", "JEI", "NEI"}
-
-
-def normalized_words(text: str) -> set[str]:
-    text = URL.sub("", text)
-    return {word.casefold() for word in ASCII_WORD.findall(text)}
-
-
 def visible_fields(value, path="$"):
     if isinstance(value, dict):
         for key, child in value.items():
@@ -104,51 +92,42 @@ def audit_books(cache: dict[str, str]) -> None:
     print(f"book_cache_mismatches={mismatch_count}")
     print(f"book_uncached_english={uncached_english_count}")
 
+
+def analyze_cache(cache: dict[str, str]) -> dict[str, list]:
+    findings: dict[str, list] = {
+        "pure_english": [],
+        "format_mismatch": [],
+        "newline_mismatch": [],
+        "missing_url": [],
+        "bilingual_gloss": [],
+        "added_english": [],
+        "duplicate_target": [],
+    }
+    for source, target in cache.items():
+        analysis = analyze_translation(source, target)
+        for flag in analysis["flags"]:
+            if flag == "added_english":
+                findings[flag].append((source, target, analysis["added_words"]))
+            else:
+                findings[flag].append((source, target))
+    findings["duplicate_target"] = shared_audits.duplicate_targets(cache.items())
+    return findings
+
+
 def main() -> None:
     cache: dict[str, str] = json.loads(CACHE_PATH.read_text(encoding="utf-8"))
     if "--books" in sys.argv:
         audit_books(cache)
         return
 
-    pure_english: list[tuple[str, str]] = []
-    format_mismatches: list[tuple[str, str]] = []
-    newline_mismatches: list[tuple[str, str]] = []
-    missing_urls: list[tuple[str, str]] = []
-    bilingual: list[tuple[str, str]] = []
-    added_english: list[tuple[str, str, list[str]]] = []
-    targets: defaultdict[str, list[str]] = defaultdict(list)
-
-    for source, target in cache.items():
-        targets[target].append(source)
-        visible = FORMAT_CODE.sub("", URL.sub("", target)).strip()
-        if visible and not CJK.search(visible) and ASCII_WORD.search(visible):
-            pure_english.append((source, target))
-        if FORMAT_CODE.findall(source) != FORMAT_CODE.findall(target):
-            format_mismatches.append((source, target))
-        if source.count("\n") != target.count("\n"):
-            newline_mismatches.append((source, target))
-        source_urls = URL.findall(source)
-        if any(url not in target for url in source_urls):
-            missing_urls.append((source, target))
-        glosses = []
-        for match in BILINGUAL_GLOSS.finditer(target):
-            head = re.split(r"[（(]", match.group(0), maxsplit=1)[0]
-            if match.start() > 0 and target[match.start() - 1] == "§":
-                continue
-            if head in NON_GLOSS_IDENTIFIERS or re.fullmatch(r"[A-Za-z]+\d+", head):
-                continue
-            glosses.append(match.group(0))
-        if glosses:
-            bilingual.append((source, target))
-        new_words = sorted(normalized_words(target) - normalized_words(source))
-        if new_words:
-            added_english.append((source, target, new_words))
-
-    duplicate_targets = [
-        (target, sources)
-        for target, sources in targets.items()
-        if len(sources) > 1 and len(target) >= 4
-    ]
+    findings = analyze_cache(cache)
+    pure_english = findings["pure_english"]
+    format_mismatches = findings["format_mismatch"]
+    newline_mismatches = findings["newline_mismatch"]
+    missing_urls = findings["missing_url"]
+    bilingual = findings["bilingual_gloss"]
+    added_english = findings["added_english"]
+    duplicate_targets = findings["duplicate_target"]
 
     if "--format" in sys.argv:
         print(f"format_mismatches={len(format_mismatches)}")

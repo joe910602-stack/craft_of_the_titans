@@ -19,6 +19,8 @@ scripts/                        翻譯、稽核與打包工具
 
 `original/` 只供翻譯比對；實際安裝內容以 `translation/` 為準。
 
+`docs/` 用於本機開發計畫與校對紀錄，無須提交至 GitHub。
+
 ## 可修改內容
 
 只修改玩家可見的文字值，例如：
@@ -55,6 +57,22 @@ Better Questing 漢化檔使用 UTF-8。Enchiridion 漢化檔使用 JSON Unicode
 - `scripts/quest_english_terms.md`
 
 任何仍出現在漢化句子中的英文片段，都必須是已記錄的保留詞，或列入待確認清單。
+
+## 全專案校對清單
+
+`docs/localization-review/1.30/review-manifest.json` 是本機人工審查決策的唯一來源。
+首次使用校對工具時執行 `python scripts/review_localization.py generate` 建立清單。
+修改狀態、理由、判定依據或審定譯文後，執行：
+
+```powershell
+python scripts/review_localization.py generate
+python scripts/review_localization.py check
+```
+
+請勿直接修改同目錄下由工具產生的 Markdown 報告。`generate` 會保留可對應的既有
+人工決策；來源位置、英文原文或未核准譯文若發生漂移，工具會停止並要求先釐清差異。
+校對期間請妥善備份 manifest 及人工決策。公開專案的驗證與打包可獨立執行；
+本機校對完成後，仍須另外執行 `review_localization.py check` 驗證校對紀錄。
 
 ## 提交前檢查
 

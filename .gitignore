@@ -18,6 +18,10 @@ Thumbs.db
 # Locally generated release artifacts
 dist/
 
+# Local planning and localization review records
+/docs/
+/.superpowers/
+
 # Unused or unrelated files from the original modpack config
 /original/betterquesting/resources/craftofthetitans/textures/
 /original/BloodMagic/armorplus/
