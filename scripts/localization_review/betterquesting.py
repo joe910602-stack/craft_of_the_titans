@@ -74,7 +74,7 @@ def collect_betterquesting(project_root: Path) -> list[dict[str, Any]]:
 
     for relative in BOOK_RELATIVES:
         source_file = project_root / "original" / relative
-        translation_file = project_root / "translation" / relative
+        translation_file = project_root / "translation" / "config" / relative
         source_data = json.loads(source_file.read_text(encoding="utf-8"))
         target_data = json.loads(translation_file.read_text(encoding="utf-8"))
         assert_equal_except_fields(source_data, target_data, VISIBLE_NAMES)
@@ -126,7 +126,7 @@ def collect_betterquesting(project_root: Path) -> list[dict[str, Any]]:
                     entry_id = source_entry[id_key]
                     context: dict[str, Any] = {
                         "source_file": (Path("original") / relative).as_posix(),
-                        "translation_file": (Path("translation") / relative).as_posix(),
+                        "translation_file": (Path("translation/config") / relative).as_posix(),
                         "json_path": source_field.path,
                         "field": source_field.key,
                         "kind": kind,

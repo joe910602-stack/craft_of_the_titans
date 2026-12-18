@@ -50,8 +50,8 @@ Craft of the Titans 任務書與遊戲內指南的繁體中文（zh-TW）漢化�
 從 [GitHub Releases](https://github.com/joe910602-stack/craft_of_the_titans/releases/latest)
 下載 `craft-of-the-titans-1.30-zh-tw.zip`，再依下列步驟安裝：
 
-1. 備份 Minecraft 實例的 `config` 資料夾。
-2. 將 `craft-of-the-titans-1.30-zh-tw.zip` 解壓縮至 Minecraft 實例根目錄。
+1. 關閉遊戲，在啟動器開啟 Craft of the Titans 整合包的遊戲資料夾（包含 `mods` 與 `config` 的根目錄），備份原有的 `config`。
+2. 將 `craft-of-the-titans-1.30-zh-tw.zip` 解壓縮至該遊戲資料夾。
 3. 允許壓縮檔中的 `config` 資料夾合併並覆蓋同名檔案。
 4. 完整重新啟動 Minecraft。
 
@@ -60,15 +60,12 @@ Craft of the Titans 任務書與遊戲內指南的繁體中文（zh-TW）漢化�
 
 ### 直接從原始碼安裝
 
-將下列三個目錄依原結構複製到 Minecraft 實例的 `config` 資料夾：
+1. 關閉遊戲，從本專案的 `translation/` 複製整個 `config` 資料夾。
+2. 在啟動器開啟 Craft of the Titans 整合包的遊戲資料夾（可看到 `mods`、`config`），備份原有的 `config`。
+3. 直接貼上複製的 `config`，合併資料夾並覆蓋同名檔案。保留其他模組設定，勿先刪除原有的 `config`。
+4. 完整重新啟動 Minecraft。
 
-| 專案目錄 | 安裝位置 |
-|---|---|
-| `translation/betterquesting` | `config/betterquesting` |
-| `translation/enchiridion` | `config/enchiridion` |
-| `translation/BloodMagic/enchiridion` | `config/BloodMagic/enchiridion` |
-
-不要把 `quest_zh_tw_cache.json` 或 Python 工具複製進遊戲設定目錄。
+不要將 `config` 貼進已有的 `config` 或 `mods` 資料夾內，也無須複製 Python 工具或翻譯快取。
 
 ## 參與翻譯與校對
 

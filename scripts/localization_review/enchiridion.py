@@ -27,7 +27,7 @@ def collect_enchiridion(project_root: Path) -> list[dict[str, Any]]:
 
     for source_file in source_files:
         relative = source_file.relative_to(original_root)
-        target_file = project_root / "translation" / relative
+        target_file = project_root / "translation" / "config" / relative
         if not target_file.is_file():
             raise FileNotFoundError(f"missing Enchiridion translation: {target_file}")
         source_data = json.loads(source_file.read_text(encoding="utf-8"))
@@ -47,7 +47,7 @@ def collect_enchiridion(project_root: Path) -> list[dict[str, Any]]:
             key = (canonical, source_field.path, source_field.value)
             grouped[key].append({
                 "source_file": (Path("original") / relative).as_posix(),
-                "translation_file": (Path("translation") / relative).as_posix(),
+                "translation_file": (Path("translation/config") / relative).as_posix(),
                 "canonical_file": canonical,
                 "json_path": source_field.path,
                 "field": source_field.key,

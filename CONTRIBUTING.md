@@ -8,16 +8,17 @@ original/                       英文原檔
   enchiridion/
   BloodMagic/
 translation/                    可安裝的漢化成品
-  betterquesting/
-  enchiridion/
-  BloodMagic/enchiridion/
+  config/
+    betterquesting/
+    enchiridion/
+    BloodMagic/enchiridion/
 scripts/                        翻譯、稽核與打包工具
   quest_zh_tw_cache.json
   quest_english_terms.md
   *.py
 ```
 
-`original/` 只供翻譯比對；實際安裝內容以 `translation/` 為準。
+`original/` 只供翻譯比對；實際安裝內容以 `translation/config/` 為準，可直接將整個 `config` 複製至整合包根目錄並合併覆蓋。
 
 `docs/` 用於本機開發計畫與校對紀錄，無須提交至 GitHub。
 

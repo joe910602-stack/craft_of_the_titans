@@ -11,7 +11,7 @@ from typing import Any
 SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = SCRIPT_DIR.parent
 ORIGINAL_ROOT = PROJECT_ROOT / "original"
-TRANSLATION_ROOT = PROJECT_ROOT / "translation"
+TRANSLATION_ROOT = PROJECT_ROOT / "translation" / "config"
 
 
 def run(command: list[str]) -> None:

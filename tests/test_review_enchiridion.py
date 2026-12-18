@@ -32,7 +32,7 @@ def write_pairs(root: Path, mismatch: bool = False) -> None:
     )
     for index, relative in enumerate(relatives):
         source_path = root / "original" / relative
-        target_path = root / "translation" / relative
+        target_path = root / "translation" / "config" / relative
         source_path.parent.mkdir(parents=True, exist_ok=True)
         target_path.parent.mkdir(parents=True, exist_ok=True)
         source_path.write_text(json.dumps(source), encoding="utf-8")

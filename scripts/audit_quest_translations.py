@@ -20,7 +20,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 CACHE_PATH = SCRIPT_DIR / "quest_zh_tw_cache.json"
 PROJECT_ROOT = SCRIPT_DIR.parent
 ORIGINAL_ROOT = PROJECT_ROOT / "original"
-TRANSLATION_ROOT = PROJECT_ROOT / "translation"
+TRANSLATION_ROOT = PROJECT_ROOT / "translation" / "config"
 BOOK_PAIRS = (
     (
         ORIGINAL_ROOT / "betterquesting" / "DefaultQuests.json",

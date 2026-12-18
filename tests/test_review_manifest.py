@@ -45,7 +45,7 @@ def bq_line_context(
 ) -> dict:
     return {
         "source_file": source_file,
-        "translation_file": source_file.replace("original/", "translation/", 1),
+        "translation_file": source_file.replace("original/", "translation/config/", 1),
         "json_path": json_path,
         "field": "name",
         "kind": "line",
@@ -59,7 +59,7 @@ def bq_line_context(
 def bq_quest_context(observed_translation: str = "甲") -> dict:
     return {
         "source_file": "original/betterquesting/A.json",
-        "translation_file": "translation/betterquesting/A.json",
+        "translation_file": "translation/config/betterquesting/A.json",
         "json_path": "$.questDatabase[0].properties.betterquesting.name",
         "field": "name",
         "kind": "quest",
@@ -203,7 +203,7 @@ class ManifestTests(unittest.TestCase):
             "approved_translation": "新譯",
             "reason": "統一術語",
             "evidence": ["Minecraft 慣用譯名"],
-            "affected_files": ["translation/betterquesting/DefaultQuests.json"],
+            "affected_files": ["translation/config/betterquesting/DefaultQuests.json"],
         })
         fresh = valid_entry("bq-a", "新譯", context=bq_line_context("新譯"))
         merged = merge_entries([fresh], [old])
@@ -246,7 +246,7 @@ class ManifestTests(unittest.TestCase):
             "approved_translation": "新譯",
             "reason": "修正誤譯",
             "evidence": ["任務獎勵資料"],
-            "affected_files": ["translation/betterquesting/DefaultQuests.json"],
+            "affected_files": ["translation/config/betterquesting/DefaultQuests.json"],
         })
         manifest = manifest_with([entry])
         validate_manifest(manifest)
@@ -430,7 +430,7 @@ class ManifestTests(unittest.TestCase):
         values = {
             "categories": ["meaning", "meaning"],
             "evidence": ["source", "source"],
-            "affected_files": ["translation/a.json", "translation/a.json"],
+            "affected_files": ["translation/config/a.json", "translation/config/a.json"],
             "affected_rules": ["A -> 甲", "A -> 甲"],
         }
         for field, value in values.items():
@@ -459,7 +459,7 @@ class ManifestTests(unittest.TestCase):
                         "approved_translation": "甲",
                         "reason": "Reviewed translation",
                         "evidence": ["Quest context"],
-                        "affected_files": ["translation/betterquesting/A.json"],
+                        "affected_files": ["translation/config/betterquesting/A.json"],
                     })
                     entry["review"][field] = [blank]
                     with self.assertRaisesRegex(RuntimeError, f"review.{field}.*blank"):

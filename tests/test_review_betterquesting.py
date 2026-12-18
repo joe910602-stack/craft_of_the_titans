@@ -73,7 +73,7 @@ def write_fixture(root: Path, bad_target: bool = False) -> dict[str, str]:
     )
     for relative in relatives:
         source_path = root / "original" / relative
-        target_path = root / "translation" / relative
+        target_path = root / "translation" / "config" / relative
         source_path.parent.mkdir(parents=True, exist_ok=True)
         target_path.parent.mkdir(parents=True, exist_ok=True)
         source_path.write_text(json.dumps(source), encoding="utf-8")
@@ -93,7 +93,7 @@ def replace_quest_name(root: Path, source_value: str, target_value: str) -> None
     )
     for relative in relatives:
         source_path = root / "original" / relative
-        target_path = root / "translation" / relative
+        target_path = root / "translation" / "config" / relative
         source = json.loads(source_path.read_text(encoding="utf-8"))
         target = json.loads(target_path.read_text(encoding="utf-8"))
         source["questDatabase"][0]["properties"]["betterquesting"]["name"] = source_value
@@ -103,7 +103,7 @@ def replace_quest_name(root: Path, source_value: str, target_value: str) -> None
 
 
 def replace_one_quest_name_target(root: Path, relative: Path, target_value: str) -> None:
-    target_path = root / "translation" / relative
+    target_path = root / "translation" / "config" / relative
     target = json.loads(target_path.read_text(encoding="utf-8"))
     target["questDatabase"][0]["properties"]["betterquesting"]["name"] = target_value
     target_path.write_text(json.dumps(target, ensure_ascii=False), encoding="utf-8")
@@ -183,7 +183,7 @@ class BetterQuestingTests(unittest.TestCase):
                 "approved_translation": replacements["Quest Name"],
                 "reason": "此任務位置需要情境化譯法",
                 "evidence": ["任務內容"],
-                "affected_files": ["translation/betterquesting/DefaultQuests.json"],
+                "affected_files": ["translation/config/betterquesting/DefaultQuests.json"],
                 "overrides": [{
                     "source_file": location["source_file"],
                     "json_path": location["json_path"],

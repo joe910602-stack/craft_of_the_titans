@@ -20,13 +20,13 @@ ROOT = Path(__file__).resolve().parents[1]
 def sample_manifest() -> dict:
     pending = new_entry(
         "bq-pending-id", "betterquesting", "Pending", "待審",
-        [{"translation_file": "translation/betterquesting/A.json", "json_path": "$.name"}],
+        [{"translation_file": "translation/config/betterquesting/A.json", "json_path": "$.name"}],
     )
     changed = new_entry(
         "bq-changed-id", "betterquesting", "Heart Canister", "心臟罐",
         [{
             "source_file": "original/betterquesting/A.json",
-            "translation_file": "translation/betterquesting/A.json",
+            "translation_file": "translation/config/betterquesting/A.json",
             "json_path": "$.desc",
         }],
     )
@@ -36,7 +36,7 @@ def sample_manifest() -> dict:
         "approved_translation": "生命罐",
         "reason": "符合既有術語",
         "evidence": ["Scaling Health 使用生命相關術語"],
-        "affected_files": ["scripts/quest_zh_tw_cache.json", "translation/betterquesting/A.json"],
+        "affected_files": ["scripts/quest_zh_tw_cache.json", "translation/config/betterquesting/A.json"],
         "affected_rules": ["Heart Canister -> 生命罐"],
         "overrides": [{
             "source_file": "original/betterquesting/A.json",
@@ -47,7 +47,7 @@ def sample_manifest() -> dict:
     })
     preserved = new_entry(
         "bq-preserved-id", "betterquesting", "RF", "RF",
-        [{"translation_file": "translation/betterquesting/A.json", "json_path": "$.name"}],
+        [{"translation_file": "translation/config/betterquesting/A.json", "json_path": "$.name"}],
     )
     preserved["review"].update({
         "status": "intentionally_preserved",
@@ -58,7 +58,7 @@ def sample_manifest() -> dict:
     question = new_entry(
         "needs-user-id", "enchiridion", "Pun Name", "雙關名稱",
         [{
-            "translation_file": "translation/enchiridion/books/Guide.json",
+            "translation_file": "translation/config/enchiridion/books/Guide.json",
             "json_path": "$.displayName",
             "canonical_file": "books/Guide.json",
         }],
@@ -147,7 +147,7 @@ class ReportTests(unittest.TestCase):
         additional_question = new_entry(
             "needs-user-a-id", "enchiridion", "Another Pun", "另一個雙關",
             [{
-                "translation_file": "translation/enchiridion/books/Guide.json",
+                "translation_file": "translation/config/enchiridion/books/Guide.json",
                 "json_path": "$.title",
                 "canonical_file": "books/Guide.json",
             }],

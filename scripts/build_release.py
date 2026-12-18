@@ -7,7 +7,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-LOCALIZATION_ROOT = PROJECT_ROOT / "translation"
+LOCALIZATION_ROOT = PROJECT_ROOT / "translation" / "config"
 OUTPUT_PATH = PROJECT_ROOT / "dist" / "craft-of-the-titans-1.30-zh-tw.zip"
 CHECKSUM_PATH = OUTPUT_PATH.with_suffix(OUTPUT_PATH.suffix + ".sha256")
 
